@@ -147,15 +147,17 @@
     position:absolute; top:120px; right:6%; width:64px; opacity:0.45; z-index:0;
     transform:rotate(8deg);
   }
-  .hero-content{ position:relative; text-align:left; }
+  .hero-content{ position:relative; text-align:center; }
   .hero-eyebrow{
     font-family:'IBM Plex Mono', monospace;
     font-size:0.75rem; letter-spacing:0.14em; text-transform:uppercase;
     color:var(--route);
     margin-bottom:22px;
-    display:flex; align-items:center; gap:10px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
   }
-  .hero-eyebrow::before{ display:none; }
+  .hero-eyebrow::before{
+    content:''; width:34px; height:1px; background:var(--route-dim);
+  }
   .hero-eyebrow::after{
     content:''; width:34px; height:1px; background:var(--route-dim);
   }
@@ -171,11 +173,11 @@
     color:var(--route);
   }
   .hero-sub{
-    max-width:560px; margin:26px 0 0;
+    max-width:560px; margin:26px auto 0;
     color:var(--muted); font-size:1.05rem;
   }
   .hero-cta{
-    margin-top:40px; display:flex; gap:16px; justify-content:flex-start; flex-wrap:wrap;
+    margin-top:40px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
   }
   .btn{
     font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.05em;
@@ -189,19 +191,19 @@
   .btn-ghost:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--route-dim); }
 
   .profile-photo{
-    width:230px; height:270px; object-fit:cover;
+    width:320px; height:380px; object-fit:cover;
     background:var(--cream);
-    padding:12px 12px 32px;
+    padding:14px 14px 40px;
     border:1px solid var(--ink);
-    box-shadow:8px 8px 0 var(--route-dim);
+    box-shadow:10px 10px 0 var(--route-dim);
     display:block; margin:0 auto 32px;
     transform:rotate(-3deg);
   }
 
   .hero-coords{
-    margin-top:56px; display:flex; justify-content:flex-start; gap:40px; flex-wrap:wrap;
+    margin-top:56px; display:flex; justify-content:center; gap:40px; flex-wrap:wrap;
   }
-  .hero-coords div{ text-align:left; }
+  .hero-coords div{ text-align:center; }
   .hero-coords .coord{ display:block; margin-bottom:4px; }
   .hero-coords .val{ font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--muted); }
 
@@ -243,6 +245,13 @@
   .about-text p:last-child{ margin-bottom:0; }
   .about-text strong{ color:var(--ink); font-weight:600; }
 
+  /* ---------- About section: centered ---------- */
+  #tentang .section-head{ text-align:center; }
+  #tentang .section-head p.lede{ margin-left:auto; margin-right:auto; }
+  #tentang .about-grid{ display:flex; flex-direction:column; align-items:center; gap:32px; text-align:center; }
+  #tentang .about-card{ text-align:left; width:100%; max-width:420px; }
+  #tentang .about-text{ text-align:center; max-width:560px; }
+
   /* ---------- Experience ---------- */
   .exp-list{ display:flex; flex-direction:column; gap:0; }
   .exp-item{
@@ -252,8 +261,8 @@
   .exp-item:last-child{ border-bottom:1px dashed var(--line); }
   @media (max-width:680px){ .exp-item{ grid-template-columns:1fr; gap:10px; } }
   @media (max-width:480px){
-    .org-photo{ width:100%; height:260px; }
-    .profile-photo{ width:190px; height:220px; }
+    .org-photo{ width:100%; height:320px; }
+    .profile-photo{ width:240px; height:290px; }
   }
   .exp-period{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--route); }
   .exp-role h3{ font-size:1.2rem; margin-bottom:4px; }
@@ -309,12 +318,13 @@
   }
 
   .org-photo{
-    width:300px; height:340px; object-fit:cover;
-    background:var(--cream); padding:12px 12px 28px;
+    width:420px; height:480px; object-fit:cover;
+    background:var(--cream); padding:14px 14px 34px;
     border:1px solid var(--ink);
-    box-shadow:7px 7px 0 var(--route-dim);
+    box-shadow:9px 9px 0 var(--route-dim);
     transform:rotate(2deg);
     margin-bottom:22px;
+    max-width:100%;
   }
 
   /* ---------- Skills ---------- */
@@ -442,7 +452,7 @@
 
 <nav class="topnav">
   <div class="wrap">
-    <div class="brand">Atsilah</div>
+    <div class="brand">Atsilah<span class="dot">.</span>H . S</div>
     <ul class="navlinks">
       <li><a href="#tentang">About</a></li>
       <li><a href="#pengalaman">Experience</a></li>
