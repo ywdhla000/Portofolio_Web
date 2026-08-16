@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atsilah Halimatus Sa'diyah — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#3a0f16;
+    --bg-panel:#f4ead4;
+    --paper:#f4ead4;
+    --paper-dim:#e2cfa8;
+    --route:#b8552e;
+    --route-dim:#8a3f22;
+    --marker:#b8552e;
+    --ink:#2a1210;
+    --muted:#8a7458;
+    --line: rgba(42,18,16,0.16);
+    --maxw: 1350px;
+    --cream:#f4ead4;
+    --maroon:#5a1620;
+    --maroon-deep:#3a0f16;
+    --tape: rgba(244,234,212,0.9);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(184,85,46,0.07), transparent 60%),
+      var(--cream);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+  .grain-overlay{
+    position:fixed; inset:0; pointer-events:none; z-index:200;
+    opacity:0.5; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  ::selection{ background:var(--route); color:var(--cream); }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+  }
+
+  .script-accent{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    color:var(--route);
+  }
+
+  .coord{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    color:var(--route);
+    text-transform:uppercase;
+  }
+
+  a{color:inherit;}
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- Nav ---------- */
+  nav.topnav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    backdrop-filter: blur(10px);
+    background:rgba(244,234,212,0.88);
+    border-bottom:2px dashed var(--route-dim);
+  }
+  nav.topnav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px;
+  }
+  .brand{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem;
+    letter-spacing:0.01em; color:var(--ink);
+  }
+  .brand .dot{ color:var(--route); }
+  .navlinks{ display:flex; gap:26px; list-style:none; margin:0; padding:0; }
+  .navlinks a{
+    font-family:'IBM Plex Mono', monospace; font-size:14px;
+    text-transform:uppercase; letter-spacing:0.08em;
+    text-decoration:none; color:var(--muted);
+    transition:color .2s ease;
+    position:relative;
+  }
+  .navlinks a:hover{ color:var(--route); }
+  @media (max-width:760px){ .navlinks{ display:none; } }
+
+  /* ---------- Route spine ---------- */
+  .route-spine{
+    position:absolute;
+    left:50%;
+    top:0;
+    width:2px;
+    transform:translateX(-1px);
+    z-index:0;
+  }
+  #routeSVG{ position:absolute; left:0; top:0; overflow:visible; }
+
+  .waypoint-marker{
+    fill:var(--bg-deep);
+    stroke:var(--route);
+    stroke-width:2;
+  }
+  .waypoint-marker.filled{ fill:var(--route); }
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    position:relative;
+    padding:150px 0 110px;
+    overflow:hidden;
+    background:var(--cream);
+  }
+  .hero-grid{
+    position:absolute; inset:0;
+    background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px);
+    background-size:22px 22px;
+    mask-image: radial-gradient(ellipse 800px 500px at 50% 20%, black, transparent 75%);
+    opacity:0.6;
+  }
+  .vinyl-deco{
+    position:absolute; top:-90px; left:-90px; width:280px; height:280px; border-radius:50%;
+    background:
+      repeating-radial-gradient(circle at center, var(--ink) 0 2px, transparent 2px 9px);
+    opacity:0.14; z-index:0;
+  }
+  .vinyl-deco::after{
+    content:''; position:absolute; top:50%; left:50%; width:70px; height:70px;
+    background:var(--route); border-radius:50%; opacity:0.5;
+    transform:translate(-50%,-50%);
+  }
+  .squiggle-deco{
+    position:absolute; top:120px; right:6%; width:64px; opacity:0.45; z-index:0;
+    transform:rotate(8deg);
+  }
+  .hero-content{ position:relative; text-align:center; }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--route);
+    margin-bottom:22px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after{
+    content:''; width:34px; height:1px; background:var(--route-dim);
+  }
+  h1.hero-title{
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+  }
+  h1.hero-title em{
+    font-style:normal;
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    color:var(--route);
+  }
+  .hero-sub{
+    max-width:560px; margin:26px auto 0;
+    color:var(--muted); font-size:1.05rem;
+  }
+  .hero-cta{
+    margin-top:40px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.05em;
+    text-transform:uppercase; text-decoration:none; padding:13px 26px;
+    border-radius:2px; transition:all .15s ease; display:inline-flex; align-items:center; gap:8px;
+    border:1.5px solid var(--ink);
+  }
+  .btn-primary{ background:var(--route); color:var(--cream); box-shadow:4px 4px 0 var(--ink); }
+  .btn-primary:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-ghost{ background:var(--cream); color:var(--ink); box-shadow:4px 4px 0 var(--route-dim); }
+  .btn-ghost:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--route-dim); }
+
+  .profile-photo{
+    width:230px; height:270px; object-fit:cover;
+    background:var(--cream);
+    padding:12px 12px 32px;
+    border:1px solid var(--ink);
+    box-shadow:8px 8px 0 var(--route-dim);
+    display:block; margin:0 auto 32px;
+    transform:rotate(-3deg);
+  }
+
+  .hero-coords{
+    margin-top:56px; display:flex; justify-content:center; gap:40px; flex-wrap:wrap;
+  }
+  .hero-coords div{ text-align:center; }
+  .hero-coords .coord{ display:block; margin-bottom:4px; }
+  .hero-coords .val{ font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--muted); }
+
+  /* ---------- Section shell ---------- */
+  section{ position:relative; padding:90px 0; }
+  .section-head{ margin-bottom:52px; text-align:center; }
+  .section-head .coord{ display:block; margin-bottom:10px; }
+  .section-head h2{ font-size:clamp(1.7rem, 3.4vw, 2.4rem); position:relative; display:inline-block; }
+  .section-head p.lede{ color:var(--muted); max-width:520px; margin:14px auto 0; font-size:0.98rem; }
+
+  .waypoint{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:4px;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 1.1fr 1.5fr; gap:48px; align-items:start;
+  }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-card{
+    background:var(--cream); border:1.5px solid var(--ink); border-radius:2px; padding:28px;
+    position:relative; box-shadow:6px 6px 0 var(--route-dim); transform:rotate(-1deg);
+  }
+  .about-card::before{
+    content:''; position:absolute; top:-12px; left:28px; width:56px; height:22px;
+    background:var(--tape); border:1px solid rgba(42,18,16,0.25);
+    transform:rotate(-4deg); box-shadow:0 2px 3px rgba(0,0,0,0.15);
+  }
+  .about-card h3{ font-size:1.05rem; margin-bottom:6px; }
+  .about-card .school{ color:var(--muted); font-size:0.9rem; margin-bottom:16px; }
+  .gpa-row{ display:flex; justify-content:space-between; align-items:center;
+    border-top:1px dashed var(--line); padding-top:16px; margin-top:16px; }
+  .gpa-row .coord{ margin:0; }
+  .gpa-val{ font-family:'Fraunces', serif; font-size:1.9rem; color:var(--route); font-weight:600; }
+  .about-text p{ color:var(--muted); font-size:0.98rem; margin:0 0 16px; }
+  .about-text p:last-child{ margin-bottom:0; }
+  .about-text strong{ color:var(--ink); font-weight:600; }
+
+  /* ---------- Experience ---------- */
+  .exp-list{ display:flex; flex-direction:column; gap:0; }
+  .exp-item{
+    display:grid; grid-template-columns: 200px 1fr; gap:36px;
+    padding:34px 0; border-top:1px dashed var(--line);
+  }
+  .exp-item:last-child{ border-bottom:1px dashed var(--line); }
+  @media (max-width:680px){ .exp-item{ grid-template-columns:1fr; gap:10px; } }
+  @media (max-width:480px){
+    .org-photo{ width:100%; height:260px; }
+    .profile-photo{ width:190px; height:220px; }
+  }
+  .exp-period{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--route); }
+  .exp-role h3{ font-size:1.2rem; margin-bottom:4px; }
+  .exp-role .place{ color:var(--route); font-size:0.92rem; font-family:'IBM Plex Mono', monospace; margin-bottom:14px; }
+  .exp-role ul{ margin:0; padding-left:18px; color:var(--muted); font-size:0.95rem; }
+  .exp-role li{ margin-bottom:7px; }
+
+  /* ---------- Projects ---------- */
+  .proj-list{ display:flex; flex-direction:column; gap:26px; }
+  .proj-card{
+    background:var(--cream); border:1.5px solid var(--ink); border-radius:2px;
+    padding:30px; position:relative; overflow:visible;
+    transition:transform .2s ease, box-shadow .2s ease;
+    box-shadow:6px 6px 0 var(--route-dim);
+  }
+  .proj-card:nth-child(even){ transform:rotate(0.6deg); }
+  .proj-card:nth-child(odd){ transform:rotate(-0.6deg); }
+  .proj-card:hover{ transform:translate(-2px,-2px) rotate(0deg); box-shadow:8px 8px 0 var(--route-dim); }
+  .proj-card::before{
+    content:''; position:absolute; top:-12px; right:34px; width:52px; height:20px;
+    background:var(--tape); border:1px solid rgba(42,18,16,0.25);
+    transform:rotate(3deg); box-shadow:0 2px 3px rgba(0,0,0,0.15);
+  }
+  .proj-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:14px; }
+  .proj-top h3{ font-size:1.25rem; max-width:520px; }
+  .proj-num{ font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--route-dim); }
+  .proj-desc{ color:var(--muted); font-size:0.95rem; margin:0 0 18px; }
+  .proj-desc ul{ margin:0; padding-left:18px; }
+  .proj-desc li{ margin-bottom:6px; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.03em;
+    color:var(--route-dim); border:1px dashed var(--route-dim); padding:4px 10px; border-radius:20px;
+  }
+
+  .proj-link{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:16px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    color:var(--route); text-decoration:none;
+    border-bottom:1px solid var(--route-dim);
+    padding-bottom:2px;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .proj-link:hover{ color:var(--ink); border-color:var(--ink); }
+
+  .proj-photo{
+    width:100%; max-width:100%; height:320px; object-fit:cover;
+    display:block; margin:0 0 20px;
+    border:1px solid var(--ink);
+    box-shadow:6px 6px 0 var(--route-dim);
+    transform:rotate(-0.6deg);
+  }
+
+  .org-photo{
+    width:300px; height:340px; object-fit:cover;
+    background:var(--cream); padding:12px 12px 28px;
+    border:1px solid var(--ink);
+    box-shadow:7px 7px 0 var(--route-dim);
+    transform:rotate(2deg);
+    margin-bottom:22px;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--ink); border:1.5px solid var(--ink); border-radius:2px; overflow:hidden;
+  }
+  @media (max-width:760px){ .skills-grid{ grid-template-columns:repeat(2, 1fr); } }
+  .skill-cell{ background:var(--cream); padding:26px 22px; }
+  .skill-cell .coord{ margin-bottom:16px; }
+  .skill-cell .items{ display:flex; flex-wrap:wrap; gap:18px; }
+  .skill-badge{ display:flex; flex-direction:column; align-items:center; gap:8px; width:76px; }
+  .skill-badge .icon-wrap{
+    width:68px; height:68px; border-radius:50%;
+    background:var(--cream); border:2px solid var(--ink);
+    box-shadow:4px 4px 0 rgba(42,18,16,0.2);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .skill-badge .icon-wrap img, .skill-badge .icon-wrap svg{ width:38px; height:38px; }
+  .skill-badge span{ font-size:0.72rem; color:var(--ink); text-align:center; line-height:1.2; font-family:'IBM Plex Mono', monospace; }
+
+ /* ---------- Certifications ---------- */
+  .cert-grid { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 14px; 
+  }
+  @media (max-width:680px){ .cert-grid{ grid-template-columns:1fr; } }
+  
+  .cert-item {
+    display: flex; 
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px; 
+    border: 1.5px solid var(--ink); 
+    border-radius: 2px;
+    background: var(--cream); 
+    box-shadow: 4px 4px 0 var(--route-dim);
+    height: 100%; /* Memastikan tinggi mengikuti grid */
+    min-height: 120px; /* Berikan tinggi minimal agar seragam */
+    width: 100%; /* Memastikan lebar tidak melebihi kolom grid */
+    word-wrap: break-word; /* Mencegah teks panjang merusak kotak */
+    overflow: hidden; /* Mencegah konten meluap keluar */
+  }
+
+  .cert-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .cert-icon {
+    width: 8px; height: 8px; border-radius: 50%; 
+    background: var(--route); margin-top: 7px; flex-shrink: 0;
+  }
+
+  .cert-item .name { font-size: 0.95rem; color: var(--ink); display: block; font-weight: 600; }
+  .cert-item .issuer { font-size: 0.8rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+  
+  .cert-link {
+    font-family: 'IBM Plex Mono', monospace; 
+    font-size: 0.75rem;
+    color: var(--route); 
+    text-decoration: none;
+    border-bottom: 1px solid var(--route-dim); 
+    align-self: flex-start; /* Link selalu rata kiri */
+    margin-top: auto;
+  }
+  .cert-link:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ---------- Alternating colored sections ---------- */
+  #pengalaman, #keahlian{
+    background:var(--maroon-deep);
+    color:var(--cream);
+  }
+  #pengalaman .section-head h2, #keahlian .section-head h2{ color:var(--cream); }
+  #pengalaman .section-head p.lede, #keahlian .section-head p.lede{ color:#c9a98f; }
+  #pengalaman .exp-item{ border-color:rgba(244,234,212,0.2); }
+  #pengalaman .exp-role h3{ color:var(--cream); }
+  #pengalaman .exp-role ul{ color:#d8c2a8; }
+  #pengalaman .exp-period{ color:#d98a5c; }
+  #pengalaman .exp-role .place{ color:#d98a5c; }
+  #keahlian .skill-cell{ background:var(--maroon); }
+  #keahlian .skill-badge span{ color:var(--cream); }
+  #keahlian .skills-grid{ background:rgba(244,234,212,0.2); border-color:rgba(244,234,212,0.3); }
+  #keahlian .coord{ color:#d98a5c; }
+
+  /* ---------- Footer / Contact ---------- */
+  footer{
+    padding:100px 0 60px; text-align:center; position:relative;
+    background:var(--maroon-deep); color:var(--cream);
+    background-image:
+      repeating-linear-gradient(45deg, rgba(244,234,212,0.03) 0 2px, transparent 2px 10px),
+      repeating-linear-gradient(-45deg, rgba(244,234,212,0.03) 0 2px, transparent 2px 10px);
+  }
+  footer .coord{ color:#d98a5c; }
+  footer h2{ font-size:clamp(1.9rem, 4vw, 2.8rem); margin-bottom:18px; color:var(--cream); }
+  footer p{ color:#c9a98f; max-width:440px; margin:0 auto 36px; }
+  .contact-links{ display:flex; justify-content:center; gap:28px; flex-wrap:wrap; margin-bottom:60px; }
+  .contact-links a{
+    text-decoration:none; font-family:'IBM Plex Mono', monospace; font-size:0.82rem;
+    color:#d8c2a8; border-bottom:1px solid rgba(244,234,212,0.3); padding-bottom:3px;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .contact-links a:hover{ color:var(--route); border-color:var(--route); }
+  .final-mark{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:#a8815f; letter-spacing:0.08em; }
+
+  /* fade-in on scroll */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ transition:none; opacity:1; transform:none; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--route); outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+<div class="grain-overlay"></div>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="brand">Atsilah<span class="dot">.</span>H . S</div>
+    <ul class="navlinks">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#organisasi">Organisasi</a></li>
+      <li><a href="#proyek">Proyek</a></li>
+      <li><a href="#keahlian">Keahlian</a></li>
+      <li><a href="#sertifikasi">Sertifikasi</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="beranda">
+  <div class="hero-grid"></div>
+  <div class="vinyl-deco"></div>
+  <svg class="squiggle-deco" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <path d="M5 45 Q15 10 30 30 T55 20 T75 40" stroke="#b8552e" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap hero-content">
+
+    <img class="profile-photo" src="Atsilah_profil.jpeg" alt="Foto profil Atsilah Halimatus Sa'diyah">
+
+    <div class="hero-eyebrow">Tanjungpinang, Kepulauan Riau</div>
+    <h1 class="hero-title">Atsilah Halimatus<br><em>Sa'diyah</em></h1>
+    <p class="hero-sub">Mahasiswa Informatika yang menyusun rute dari usaha kecil menuju rekayasa perangkat lunak — merancang, mengamankan, dan memetakan sistem, satu titik singgah pada satu waktu.</p>
+    <div class="hero-cta">
+      <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
+      <a href="mailto:atsilahsadiyah@gmail.com" class="btn btn-ghost">Hubungi Saya</a>
+    </div>
+    <div class="hero-coords">
+      <div><span class="coord">Institusi</span><span class="val">UMRAH · Informatika</span></div>
+      <div><span class="coord">IPK</span><span class="val">3.66 / 4.00</span></div>
+      <div><span class="coord">Status</span><span class="val">2024 &ndash; Sekarang</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="tentang">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Tentang Pendidikan</h2>
+      <p class="lede">Sebelum menekuni kode, saya lebih dulu mengelola usaha — dua pengalaman yang sama-sama mengajarkan ketelitian.</p>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-card">
+        <h3>Universitas Maritim Raja Ali Haji</h3>
+        <div class="school">Jl. Daeng Kamboja, Senggarang, Tanjungpinang Kota</div>
+        <div style="color:var(--paper-dim); font-size:0.95rem;">S1 Teknik Informatika</div>
+        <div class="gpa-row">
+          <span class="coord">2024 — Sekarang</span>
+          <span class="gpa-val">3.66</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>Perjalanan saya menuju teknologi dimulai bukan dari kelas pemrograman, melainkan dari <strong>usaha jasa fotokopi keluarga</strong> yang saya kelola sendiri sejak usia sekolah menengah — merapikan dokumen, mengatur jadwal, dan memastikan hasil cetak sesuai permintaan pelanggan.</p>
+        <p>Kini, sebagai mahasiswa Informatika di Universitas Maritim Raja Ali Haji, saya membawa kebiasaan yang sama ke dalam kode: <strong>teliti pada detail, sistematis dalam menyusun alur, dan berorientasi pada hasil yang rapi.</strong> Minat saya berkembang ke arah keamanan sistem, algoritma pencarian rute, dan perancangan antarmuka.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pengalaman">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Pengalaman</h2>
+      <p class="lede">Dari mengelola toko fisik hingga mengelola alur kerja digital.</p>
+    </div>
+    <div class="exp-list reveal">
+      <div class="exp-item">
+        <div class="exp-period">2019 &ndash; 2021</div>
+        <div class="exp-role">
+          <h3>Pemilik &amp; Operator</h3>
+          <div class="place">Photocopy Kec. Lobam Mas Asri &middot; Usaha Mandiri</div>
+          <ul>
+            <li>Mengelola usaha jasa print, fotokopi, scan, dan penjilidan secara mandiri.</li>
+            <li>Melayani perbaikan penulisan dokumen — formatting dan pengecekan ejaan — serta merapikan dokumen pelanggan.</li>
+            <li>Mengoperasikan peralatan cetak dan scanner, memastikan hasil sesuai permintaan.</li>
+            <li>Menyusun jadwal operasional menggunakan Microsoft Excel.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">Jul 2026 &ndash; Sekarang</div>
+        <div class="exp-role">
+          <h3>Operator Photobooth</h3>
+          <div class="place">Jora Things &middot; Event Tanjungpinang</div>
+          <ul>
+            <li>Mengelola file foto pelanggan: transfer dari kamera ke laptop dan pengorganisasian per pelanggan.</li>
+            <li>Mengunggah foto ke Google Drive dan membagikan akses melalui email atau WhatsApp.</li>
+            <li>Menyusun foto ke template frame Canva sesuai pilihan pelanggan (6 varian frame).</li>
+            <li>Melakukan editing dasar — perataan gambar dan komposisi — sebelum proses cetak.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="organisasi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Pengalaman Organisasi</h2>
+      <p class="lede">Keterlibatan di luar kelas dan pekerjaan.</p>
+    </div>
+    <div class="exp-list reveal">
+
+      <div class="exp-item">
+        <div class="exp-period">2026</div>
+        <div class="exp-role">
+          <img class="org-photo" src="INDEX.JPG" alt="Foto kegiatan Informatics Dies Natalis Expo">
+          <h3>Volunteer Divisi Seni Budaya</h3>
+          <div class="place">Informatics Dies Natalis Expo</div>
+          <ul>
+            <li>Bertanggung jawab atas pelaksanaan lomba seni budaya, termasuk kompetisi tari modern dan vokal solo.</li>
+            <li>Merekap dan mengolah nilai dari 2–3 juri untuk menentukan juara 1, 2, dan 3 secara akurat.</li>
+            <li>Memastikan kelengkapan lembar penilaian juri sebelum dan selama perlombaan berlangsung.</li>
+            <li>Turut mendekorasi panggung dan merancang simbol/lambang penghargaan untuk pemenang lomba.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">2025</div>
+        <div class="exp-role">
+          <img class="org-photo" src="PKKMB2025.JPG" alt="Foto kegiatan PKKMB 2025">
+          <h3>Volunteer Divisi Keamanan</h3>
+          <div class="place">PKKMB 2025</div>
+          <ul>
+            <li>Mengawasi pergerakan mahasiswa baru agar tidak meninggalkan area kegiatan tanpa izin selama acara berlangsung.</li>
+            <li>Memastikan seluruh peserta mengenakan atribut dan seragam sesuai ketentuan panitia.</li>
+            <li>Menjaga keamanan kendaraan mahasiswa baru selama acara berlangsung.</li>
+            <li>Mengoordinasikan penanganan peserta yang sakit dengan mengarahkan ke ruang kesehatan.</li>
+            <li>Memantau kondisi peserta agar tetap fokus dan tidak tertidur selama sesi pemaparan materi.</li>
+            <li>Memeriksa kepatuhan peserta terhadap aturan barang bawaan — larangan membawa senjata tajam dan rokok bagi peserta laki-laki, serta make up dan senjata tajam bagi peserta perempuan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">2025</div>
+        <div class="exp-role">
+          <img class="org-photo" src="PLJ2025.JPG" alt="Foto kegiatan PLJ 2025">
+          <h3>Volunteer Divisi Perlengkapan</h3>
+          <div class="place">Pengenalan Llingkungan Jurusan 2025</div>
+          <ul>
+            <li>Menyiapkan dan memastikan ketersediaan perlengkapan acara, seperti meja, kursi, galon air, mikrofon MC, dan alat kebersihan.</li>
+            <li>Menjaga keamanan barang bawaan mahasiswa baru selama kegiatan berlangsung.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="proyek">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Proyek Kontribusi</h2>
+      <p class="lede">Beberapa rute favorit saya berulang kali kembali ke satu masalah: bagaimana menemukan jalur terpendek, dan bagaimana menjaga sistem tetap aman.</p>
+    </div>
+
+    <div class="proj-list reveal">
+
+      <div class="proj-card">
+        <img class="proj-photo" src="ss1 (login).PNG" alt="Tangkapan layar proyek SecureAuth">
+        <div class="proj-top">
+          <h3>SecureAuth — Sistem Autentikasi Web dengan Argon2id Mandiri</h3>
+          <span class="proj-num">01 / Proyek Tim</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Mengimplementasikan algoritma hashing password Argon2id dari nol, tanpa library eksternal, sesuai spesifikasi RFC 9106.</li>
+            <li>Membangun fitur password strength meter real-time dan auto-suggestion yang tervalidasi di sisi client dan server.</li>
+            <li>Menerapkan salt unik per akun dan constant-time comparison untuk mencegah rainbow table attack dan timing attack.</li>
+            <li>Melakukan 16 skenario pengujian keamanan, mencakup keunikan hash hingga pola password umum.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">JSON</span>
+        </div>
+        <a href="https://github.com/ywdhla000/argon2-autentikasi-kelompok-8.git" class="proj-link" target="_blank" rel="noopener">Lihat Proyek ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="KYRIAREZEKIWEB.PNG" alt="Tangkapan layar proyek Website UMKM Kerupuk Laut Khas Tanjungpinang">
+        <div class="proj-top">
+          <h3>Website UMKM Kerupuk Laut Khas Tanjungpinang — Kyria Rezeki</h3>
+          <span class="proj-num">02 / Proyek Tim</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Membangun landing page single-page mencakup profil usaha, katalog produk, proses produksi, galeri, dan form kontak.</li>
+            <li>Mengimplementasikan animasi scroll-reveal dengan Intersection Observer API dan navigasi smooth-scroll dengan active-link highlighting.</li>
+            <li>Merancang identitas visual — palet warna dan tipografi khas — untuk mencerminkan produk lokal Tanjungpinang.</li>
+            <li>Membangun tampilan responsif dengan menu navigasi mobile, dan deploy publik melalui GitHub Pages.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        </div>
+        <a href="https://github.com/ywdhla000/Kyria-Rezeki---Kerupuk-Khas-Tanjungpinang.git" class="proj-link" target="_blank" rel="noopener">Lihat Proyek ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="paa.PNG" alt="Tangkapan layar proyek Peta Spasial 2D">
+        <div class="proj-top">
+          <h3>Peta Spasial 2D — Visualisasi Kota Interaktif dengan Rute Terpendek</h3>
+          <span class="proj-num">03 / Proyek Tim</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Membangun generator peta kota prosedural yang menghasilkan tata letak jalan, gedung, dan lanskap secara acak.</li>
+            <li>Mengimplementasikan algoritma Dijkstra untuk mencari rute terpendek antar node secara dinamis pada graf jaringan jalan.</li>
+            <li>Membangun animasi kendaraan yang bergerak mengikuti rute hasil perhitungan secara real-time.</li>
+            <li>Merender seluruh elemen visual — jalan, gedung, taman, lampu lalu lintas — menggunakan SVG dinamis dengan arsitektur modular ES6.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript ES6</span><span class="tag">SVG</span>
+        </div>
+        <a href="https://github.com/ywdhla000/PROJEK-GRAFKOM_KELOMPOK_8_Pembuatan-Peta-Spasial-2D.git" class="proj-link" target="_blank" rel="noopener">Lihat Proyek ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="silentplace.PNG" alt="Tangkapan layar proyek SilentSpace">
+        <div class="proj-top">
+          <h3>SilentSpace — UI/UX Aplikasi Pencari Tempat Tenang</h3>
+          <span class="proj-num">04 / Desain</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Merancang UI aplikasi pencari tempat tenang, mencakup landing page, halaman explore, dan detail lokasi.</li>
+            <li>Membuat fitur filter interaktif berdasarkan tingkat kebisingan (low/medium/high) dan kategori tempat.</li>
+            <li>Menyusun user flow dan prototyping antar halaman menggunakan Figma Prototype.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Figma</span><span class="tag">UI Design</span><span class="tag">Prototyping</span>
+        </div>
+        <a href="https://www.figma.com/proto/vPDcCn6rIT08l6Gx7JKGoP/aplikasi-ppw?node-id=0-1&t=EmcYdMyunL4QJAEg-1" class="proj-link" target="_blank" rel="noopener">Lihat Proyek ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="paa.PNG" alt="Tangkapan layar proyek Smart City Courier">
+        <div class="proj-top">
+          <h3>Smart City Courier — Simulasi Algoritma Dijkstra</h3>
+          <span class="proj-num">05 / Proyek Tim</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Mengimplementasikan algoritma Dijkstra pada graf kota yang di-generate secara prosedural.</li>
+            <li>Membangun panel log komputasi real-time yang memvisualisasikan setiap tahap algoritma: inisialisasi hingga backtracking rute.</li>
+            <li>Mengembangkan animasi kendaraan kurir mengikuti jalur bezier hasil rute optimal, lengkap kontrol kecepatan.</li>
+            <li>Menerapkan fitur zoom, pan peta, dan konversi satuan jarak piksel ke meter/kilometer.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Python</span>
+        </div>
+        <a href="https://github.com/aklemitis/PROJEK-PAA_Implementasi-Algoritma-Djikstra-untuk-Penentuan-Rute-Terpendek.git" class="proj-link" target="_blank" rel="noopener">Lihat Proyek ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="analisis.PNG" alt="Tangkapan layar proyek Analisis Pengaruh Diskon &amp; Kategori terhadap Profit Penjualan">
+        <div class="proj-top">
+          <h3>Analisis Pengaruh Diskon &amp; Kategori terhadap Profit Penjualan</h3>
+          <span class="proj-num">06 / Dummy Project</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Menganalisis data penjualan dataset Superstore untuk mengidentifikasi hubungan diskon, kategori produk, dan profitabilitas.</li>
+            <li>Melakukan pembersihan data, perhitungan profit, dan analisis segmentasi pelanggan menggunakan Microsoft Excel.</li>
+            <li>Menyajikan hasil dalam presentasi visual yang informatif.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Microsoft Excel</span><span class="tag">Kaggle</span><span class="tag">Canva</span>
+        </div>
+        <a href="https://drive.google.com/file/d/1rIQbfTDpxFnENwKdcsm3m40GqR_d59JC/view?usp=sharing" class="proj-link" target="_blank" rel="noopener">Lihat Proyek ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="keahlian">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Keahlian</h2>
+      <p class="lede">Perangkat yang saya bawa di setiap rute pengembangan.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-cell">
+        <span class="coord">Bahasa</span>
+        <div class="items">
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"></div><span>Python</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"></div><span>HTML</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"></div><span>CSS</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"></div><span>JavaScript</span></div>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <span class="coord">Library / Framework</span>
+        <div class="items">
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas"></div><span>Pandas</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django"></div><span>Django</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="Flask"></div><span>Flask</span></div>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <span class="coord">Tools / Platform</span>
+        <div class="items">
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"></div><span>VS Code</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"></div><span>GitHub</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.simpleicons.org/googlecolab/F9AB00" alt="Google Colab"></div><span>Colab</span></div>
+          <div class="skill-badge">
+            <div class="icon-wrap">
+              <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="38" height="38" fill="var(--ink)"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v-2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <span>Notepad</span>
+          </div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma"></div><span>Figma</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://www.vectorlogo.zone/logos/canva/canva-icon.svg" alt="Canva"></div><span>Canva</span></div>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <span class="coord">Basis Data</span>
+        <div class="items">
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"></div><span>MySQL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sertifikasi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Sertifikasi</h2>
+      <p class="lede">Penanda-penanda kecil di sepanjang rute belajar.</p>
+    </div>
+    <div class="cert-grid reveal">
+      <!-- Item 1 -->
+      <div class="cert-item">
+        <div><span class="name">Developer Sites for the Web</span><span class="issuer">IBM SkillBuild</span></div>
+        <a href="https://drive.google.com/file/d/1RZX8Q-3KxV3TWUpXoKD2o-TbMINMFqw5/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+      <!-- Item 2 -->
+      <div class="cert-item">
+        <div><span class="name">Introduction to Artificial Intelligence</span><span class="issuer">IBM SkillBuild</span></div>
+        <a href="https://drive.google.com/file/d/1M1DwGDxT5cpKcKaOSD7vXc8NJQ3V7Q9E/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+      <!-- Item 3 -->
+      <div class="cert-item">
+        <div><span class="name">Data Analyst</span><span class="issuer">Special Skill</span></div>
+        <a href="https://drive.google.com/file/d/1GXxoiOdvUvH5Ig0UYGXI09I_KOXLGIVQ/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+      <!-- Item 4 -->
+      <div class="cert-item">
+        <div><span class="name">SQL (Intermediate)</span><span class="issuer">HackerRank</span></div>
+        <a href="https://drive.google.com/file/d/1bqNUOS_RveDcMwKmRMH9qPq9NbYDR-wX/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+      <!-- Item 5 -->
+      <div class="cert-item">
+        <div><span class="name">Cybersecurity Investigation — HexCoder4553</span><span class="issuer">KC7 Foundation</span></div>
+        <a href="https://drive.google.com/file/d/1UH78E1TdYnS35yS_1CM8h4gwEoTmFlQN/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+      <!-- Item 6 -->
+      <div class="cert-item">
+        <div><span class="name">TOEFL</span><span class="issuer">Daily Bahasa Inggris</span></div>
+        <a href="https://drive.google.com/file/d/1HDBEEM4KyVDvDaPZD77q0yMCFLhI29IC/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+      <!-- Item 7 -->
+      <div class="cert-item">
+        <div><span class="name">Data Entry Competency Test — Internship Program</span><span class="issuer">ChatStudi</span></div>
+        <a href="https://drive.google.com/file/d/1WtUT9KuLWpuNi_s7FrFp7o8ilR332lMG/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+      <!-- Item 8 -->
+      <div class="cert-item">
+        <div><span class="name">Introduction to Penetration Testing</span><span class="issuer">Security Blue Team</span></div>
+        <a href="https://drive.google.com/file/d/1NZrkp0Ijotc8Mezykoq3Zx4EXFceU79z/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+      <!-- Item 9 -->
+      <div class="cert-item">
+        <div><span class="name">Global Citizen Bootcamp</span><span class="issuer">Astrid Hofmann &amp; Craig Shim</span></div>
+        <a href="https://drive.google.com/file/d/1V-712Sw7J6HtvKSUkbtB8FaV1VykRnpZ/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+      <!-- Item 10 -->
+      <div class="cert-item">
+        <div><span class="name">Introduction to Cybersecurity</span><span class="issuer">Cisco Networking Academy</span></div>
+        <a href="https://drive.google.com/file/d/1vfQHSC8MzcPywP1NzE8KMYajImaLjZNw/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">Lihat Sertifikat ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="kontak" class="reveal">
+  <div class="wrap">
+    <span class="coord">Titik Tujuan</span>
+    <h2>Mari berlabuh<br>di proyek berikutnya.</h2>
+    <p>Terbuka untuk peluang magang, kolaborasi proyek, maupun sekadar bertukar ide seputar keamanan sistem dan pengembangan web.</p>
+    <div class="contact-links">
+      <a href="mailto:atsilahsadiyah@gmail.com">atsilahsadiyah@gmail.com</a>
+      <a href="tel:+6282283143755">+62 822-8314-3755</a>
+      <a href="https://www.linkedin.com/in/atsilah-halimatus-sa-diyah/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ywdhla000" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="final-mark">Tanjungpinang, Kepulauan Riau</div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.12 });
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
