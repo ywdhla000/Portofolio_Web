@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atsilah Halimatus Sa'diyah — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#3a0f16;
+    --bg-panel:#f4ead4;
+    --paper:#f4ead4;
+    --paper-dim:#e2cfa8;
+    --route:#b8552e;
+    --route-dim:#8a3f22;
+    --marker:#b8552e;
+    --ink:#2a1210;
+    --muted:#8a7458;
+    --line: rgba(42,18,16,0.16);
+    --maxw: 1350px;
+    --cream:#f4ead4;
+    --maroon:#5a1620;
+    --maroon-deep:#3a0f16;
+    --tape: rgba(244,234,212,0.9);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(184,85,46,0.07), transparent 60%),
+      var(--cream);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+  .grain-overlay{
+    position:fixed; inset:0; pointer-events:none; z-index:200;
+    opacity:0.5; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  ::selection{ background:var(--route); color:var(--cream); }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+  }
+
+  .script-accent{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    color:var(--route);
+  }
+
+  .coord{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    color:var(--route);
+    text-transform:uppercase;
+  }
+
+  a{color:inherit;}
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- Nav ---------- */
+  nav.topnav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    backdrop-filter: blur(10px);
+    background:rgba(244,234,212,0.88);
+    border-bottom:2px dashed var(--route-dim);
+  }
+  nav.topnav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px;
+  }
+  .brand{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem;
+    letter-spacing:0.01em; color:var(--ink);
+  }
+  .brand .dot{ color:var(--route); }
+  .navlinks{ display:flex; gap:26px; list-style:none; margin:0; padding:0; }
+  .navlinks a{
+    font-family:'IBM Plex Mono', monospace; font-size:14px;
+    text-transform:uppercase; letter-spacing:0.08em;
+    text-decoration:none; color:var(--muted);
+    transition:color .2s ease;
+    position:relative;
+  }
+  .navlinks a:hover{ color:var(--route); }
+  @media (max-width:760px){ .navlinks{ display:none; } }
+
+  /* ---------- Route spine ---------- */
+  .route-spine{
+    position:absolute;
+    left:50%;
+    top:0;
+    width:2px;
+    transform:translateX(-1px);
+    z-index:0;
+  }
+  #routeSVG{ position:absolute; left:0; top:0; overflow:visible; }
+
+  .waypoint-marker{
+    fill:var(--bg-deep);
+    stroke:var(--route);
+    stroke-width:2;
+  }
+  .waypoint-marker.filled{ fill:var(--route); }
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    position:relative;
+    padding:150px 0 110px;
+    overflow:hidden;
+    background:var(--cream);
+  }
+  .hero-grid{
+    position:absolute; inset:0;
+    background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px);
+    background-size:22px 22px;
+    mask-image: radial-gradient(ellipse 800px 500px at 50% 20%, black, transparent 75%);
+    opacity:0.6;
+  }
+  .vinyl-deco{
+    position:absolute; top:-90px; left:-90px; width:280px; height:280px; border-radius:50%;
+    background:
+      repeating-radial-gradient(circle at center, var(--ink) 0 2px, transparent 2px 9px);
+    opacity:0.14; z-index:0;
+  }
+  .vinyl-deco::after{
+    content:''; position:absolute; top:50%; left:50%; width:70px; height:70px;
+    background:var(--route); border-radius:50%; opacity:0.5;
+    transform:translate(-50%,-50%);
+  }
+  .squiggle-deco{
+    position:absolute; top:120px; right:6%; width:64px; opacity:0.45; z-index:0;
+    transform:rotate(8deg);
+  }
+  .hero-content{ position:relative; text-align:left; }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--route);
+    margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{ display:none; }
+  .hero-eyebrow::after{
+    content:''; width:34px; height:1px; background:var(--route-dim);
+  }
+  h1.hero-title{
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+  }
+  h1.hero-title em{
+    font-style:normal;
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    color:var(--route);
+  }
+  .hero-sub{
+    max-width:560px; margin:26px 0 0;
+    color:var(--muted); font-size:1.05rem;
+  }
+  .hero-cta{
+    margin-top:40px; display:flex; gap:16px; justify-content:flex-start; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.05em;
+    text-transform:uppercase; text-decoration:none; padding:13px 26px;
+    border-radius:2px; transition:all .15s ease; display:inline-flex; align-items:center; gap:8px;
+    border:1.5px solid var(--ink);
+  }
+  .btn-primary{ background:var(--route); color:var(--cream); box-shadow:4px 4px 0 var(--ink); }
+  .btn-primary:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-ghost{ background:var(--cream); color:var(--ink); box-shadow:4px 4px 0 var(--route-dim); }
+  .btn-ghost:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--route-dim); }
+
+  .profile-photo{
+    width:230px; height:270px; object-fit:cover;
+    background:var(--cream);
+    padding:12px 12px 32px;
+    border:1px solid var(--ink);
+    box-shadow:8px 8px 0 var(--route-dim);
+    display:block; margin:0 0 32px;
+    transform:rotate(-3deg);
+  }
+
+  .hero-coords{
+    margin-top:56px; display:flex; justify-content:flex-start; gap:40px; flex-wrap:wrap;
+  }
+  .hero-coords div{ text-align:left; }
+  .hero-coords .coord{ display:block; margin-bottom:4px; }
+  .hero-coords .val{ font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--muted); }
+
+  /* ---------- Section shell ---------- */
+  section{ position:relative; padding:90px 0; }
+  .section-head{ margin-bottom:52px; text-align:left; }
+  .section-head .coord{ display:block; margin-bottom:10px; }
+  .section-head h2{ font-size:clamp(1.7rem, 3.4vw, 2.4rem); position:relative; display:inline-block; }
+  .section-head p.lede{ color:var(--muted); max-width:520px; margin:14px 0 0; font-size:0.98rem; }
+
+  .waypoint{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:4px;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 1.1fr 1.5fr; gap:48px; align-items:start;
+  }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-card{
+    background:var(--cream); border:1.5px solid var(--ink); border-radius:2px; padding:28px;
+    position:relative; box-shadow:6px 6px 0 var(--route-dim); transform:rotate(-1deg);
+  }
+  .about-card::before{
+    content:''; position:absolute; top:-12px; left:28px; width:56px; height:22px;
+    background:var(--tape); border:1px solid rgba(42,18,16,0.25);
+    transform:rotate(-4deg); box-shadow:0 2px 3px rgba(0,0,0,0.15);
+  }
+  .about-card h3{ font-size:1.05rem; margin-bottom:6px; }
+  .about-card .school{ color:var(--muted); font-size:0.9rem; margin-bottom:16px; }
+  .gpa-row{ display:flex; justify-content:space-between; align-items:center;
+    border-top:1px dashed var(--line); padding-top:16px; margin-top:16px; }
+  .gpa-row .coord{ margin:0; }
+  .gpa-val{ font-family:'Fraunces', serif; font-size:1.9rem; color:var(--route); font-weight:600; }
+  .about-text p{ color:var(--muted); font-size:0.98rem; margin:0 0 16px; }
+  .about-text p:last-child{ margin-bottom:0; }
+  .about-text strong{ color:var(--ink); font-weight:600; }
+
+  /* ---------- Experience ---------- */
+  .exp-list{ display:flex; flex-direction:column; gap:0; }
+  .exp-item{
+    display:grid; grid-template-columns: 200px 1fr; gap:36px;
+    padding:34px 0; border-top:1px dashed var(--line);
+  }
+  .exp-item:last-child{ border-bottom:1px dashed var(--line); }
+  @media (max-width:680px){ .exp-item{ grid-template-columns:1fr; gap:10px; } }
+  @media (max-width:480px){
+    .org-photo{ width:100%; height:260px; }
+    .profile-photo{ width:190px; height:220px; }
+  }
+  .exp-period{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--route); }
+  .exp-role h3{ font-size:1.2rem; margin-bottom:4px; }
+  .exp-role .place{ color:var(--route); font-size:0.92rem; font-family:'IBM Plex Mono', monospace; margin-bottom:14px; }
+  .exp-role ul{ margin:0; padding-left:18px; color:var(--muted); font-size:0.95rem; }
+  .exp-role li{ margin-bottom:7px; }
+
+  /* ---------- Projects ---------- */
+  .proj-list{ display:flex; flex-direction:column; gap:26px; }
+  .proj-card{
+    background:var(--cream); border:1.5px solid var(--ink); border-radius:2px;
+    padding:30px; position:relative; overflow:visible;
+    transition:transform .2s ease, box-shadow .2s ease;
+    box-shadow:6px 6px 0 var(--route-dim);
+  }
+  .proj-card:nth-child(even){ transform:rotate(0.6deg); }
+  .proj-card:nth-child(odd){ transform:rotate(-0.6deg); }
+  .proj-card:hover{ transform:translate(-2px,-2px) rotate(0deg); box-shadow:8px 8px 0 var(--route-dim); }
+  .proj-card::before{
+    content:''; position:absolute; top:-12px; right:34px; width:52px; height:20px;
+    background:var(--tape); border:1px solid rgba(42,18,16,0.25);
+    transform:rotate(3deg); box-shadow:0 2px 3px rgba(0,0,0,0.15);
+  }
+  .proj-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:14px; }
+  .proj-top h3{ font-size:1.25rem; max-width:520px; }
+  .proj-num{ font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--route-dim); }
+  .proj-desc{ color:var(--muted); font-size:0.95rem; margin:0 0 18px; }
+  .proj-desc ul{ margin:0; padding-left:18px; }
+  .proj-desc li{ margin-bottom:6px; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.03em;
+    color:var(--route-dim); border:1px dashed var(--route-dim); padding:4px 10px; border-radius:20px;
+  }
+
+  .proj-link{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:16px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    color:var(--route); text-decoration:none;
+    border-bottom:1px solid var(--route-dim);
+    padding-bottom:2px;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .proj-link:hover{ color:var(--ink); border-color:var(--ink); }
+
+  .proj-photo{
+    width:100%; max-width:100%; height:320px; object-fit:cover;
+    display:block; margin:0 0 20px;
+    border:1px solid var(--ink);
+    box-shadow:6px 6px 0 var(--route-dim);
+    transform:rotate(-0.6deg);
+  }
+
+  .org-photo{
+    width:300px; height:340px; object-fit:cover;
+    background:var(--cream); padding:12px 12px 28px;
+    border:1px solid var(--ink);
+    box-shadow:7px 7px 0 var(--route-dim);
+    transform:rotate(2deg);
+    margin-bottom:22px;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--ink); border:1.5px solid var(--ink); border-radius:2px; overflow:hidden;
+  }
+  @media (max-width:760px){ .skills-grid{ grid-template-columns:repeat(2, 1fr); } }
+  .skill-cell{ background:var(--cream); padding:26px 22px; }
+  .skill-cell .coord{ margin-bottom:16px; }
+  .skill-cell .items{ display:flex; flex-wrap:wrap; gap:18px; }
+  .skill-badge{ display:flex; flex-direction:column; align-items:center; gap:8px; width:76px; }
+  .skill-badge .icon-wrap{
+    width:68px; height:68px; border-radius:50%;
+    background:var(--cream); border:2px solid var(--ink);
+    box-shadow:4px 4px 0 rgba(42,18,16,0.2);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .skill-badge .icon-wrap img, .skill-badge .icon-wrap svg{ width:38px; height:38px; }
+  .skill-badge span{ font-size:0.72rem; color:var(--ink); text-align:center; line-height:1.2; font-family:'IBM Plex Mono', monospace; }
+
+ /* ---------- Certifications ---------- */
+  .cert-grid { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 14px; 
+  }
+  @media (max-width:680px){ .cert-grid{ grid-template-columns:1fr; } }
+  
+  .cert-item {
+    display: flex; 
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px; 
+    border: 1.5px solid var(--ink); 
+    border-radius: 2px;
+    background: var(--cream); 
+    box-shadow: 4px 4px 0 var(--route-dim);
+    height: 100%; /* Memastikan tinggi mengikuti grid */
+    min-height: 120px; /* Berikan tinggi minimal agar seragam */
+    width: 100%; /* Memastikan lebar tidak melebihi kolom grid */
+    word-wrap: break-word; /* Mencegah teks panjang merusak kotak */
+    overflow: hidden; /* Mencegah konten meluap keluar */
+  }
+
+  .cert-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .cert-icon {
+    width: 8px; height: 8px; border-radius: 50%; 
+    background: var(--route); margin-top: 7px; flex-shrink: 0;
+  }
+
+  .cert-item .name { font-size: 0.95rem; color: var(--ink); display: block; font-weight: 600; }
+  .cert-item .issuer { font-size: 0.8rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+  
+  .cert-link {
+    font-family: 'IBM Plex Mono', monospace; 
+    font-size: 0.75rem;
+    color: var(--route); 
+    text-decoration: none;
+    border-bottom: 1px solid var(--route-dim); 
+    align-self: flex-start; /* Link selalu rata kiri */
+    margin-top: auto;
+  }
+  .cert-link:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ---------- Alternating colored sections ---------- */
+  #pengalaman, #keahlian{
+    background:var(--maroon-deep);
+    color:var(--cream);
+  }
+  #pengalaman .section-head h2, #keahlian .section-head h2{ color:var(--cream); }
+  #pengalaman .section-head p.lede, #keahlian .section-head p.lede{ color:#c9a98f; }
+  #pengalaman .exp-item{ border-color:rgba(244,234,212,0.2); }
+  #pengalaman .exp-role h3{ color:var(--cream); }
+  #pengalaman .exp-role ul{ color:#d8c2a8; }
+  #pengalaman .exp-period{ color:#d98a5c; }
+  #pengalaman .exp-role .place{ color:#d98a5c; }
+  #keahlian .skill-cell{ background:var(--maroon); }
+  #keahlian .skill-badge span{ color:var(--cream); }
+  #keahlian .skills-grid{ background:rgba(244,234,212,0.2); border-color:rgba(244,234,212,0.3); }
+  #keahlian .coord{ color:#d98a5c; }
+
+  /* ---------- Footer / Contact ---------- */
+  footer{
+    padding:100px 0 60px; text-align:center; position:relative;
+    background:var(--maroon-deep); color:var(--cream);
+    background-image:
+      repeating-linear-gradient(45deg, rgba(244,234,212,0.03) 0 2px, transparent 2px 10px),
+      repeating-linear-gradient(-45deg, rgba(244,234,212,0.03) 0 2px, transparent 2px 10px);
+  }
+  footer .coord{ color:#d98a5c; }
+  footer h2{ font-size:clamp(1.9rem, 4vw, 2.8rem); margin-bottom:18px; color:var(--cream); }
+  footer p{ color:#c9a98f; max-width:440px; margin:0 auto 36px; }
+  .contact-links{ display:flex; justify-content:center; gap:28px; flex-wrap:wrap; margin-bottom:60px; }
+  .contact-links a{
+    text-decoration:none; font-family:'IBM Plex Mono', monospace; font-size:0.82rem;
+    color:#d8c2a8; border-bottom:1px solid rgba(244,234,212,0.3); padding-bottom:3px;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .contact-links a:hover{ color:var(--route); border-color:var(--route); }
+  .final-mark{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:#a8815f; letter-spacing:0.08em; }
+
+  /* fade-in on scroll */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ transition:none; opacity:1; transform:none; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--route); outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+<div class="grain-overlay"></div>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="brand">Atsilah<span class="dot">.</span>H . S</div>
+    <ul class="navlinks">
+      <li><a href="#tentang">About</a></li>
+      <li><a href="#pengalaman">Experience</a></li>
+      <li><a href="#organisasi">Organizations</a></li>
+      <li><a href="#proyek">Projects</a></li>
+      <li><a href="#keahlian">Skills</a></li>
+      <li><a href="#sertifikasi">Certifications</a></li>
+      <li><a href="#kontak">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="beranda">
+  <div class="hero-grid"></div>
+  <div class="vinyl-deco"></div>
+  <svg class="squiggle-deco" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <path d="M5 45 Q15 10 30 30 T55 20 T75 40" stroke="#b8552e" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap hero-content">
+
+    <img class="profile-photo" src="Atsilah_profil.jpeg" alt="Profile photo of Atsilah Halimatus Sa'diyah">
+
+    <div class="hero-eyebrow">Tanjungpinang, Riau Islands</div>
+    <h1 class="hero-title">Atsilah Halimatus<br><em>Sa'diyah</em></h1>
+    <p class="hero-sub">An Informatics student charting a course from small business to software engineering — designing, securing, and mapping systems, one waypoint at a time.</p>
+    <div class="hero-cta">
+      <a href="#proyek" class="btn btn-primary">View Projects</a>
+      <a href="mailto:atsilahsadiyah@gmail.com" class="btn btn-ghost">Contact Me</a>
+    </div>
+    <div class="hero-coords">
+      <div><span class="coord">Institution</span><span class="val">UMRAH · Informatika</span></div>
+      <div><span class="coord">GPA</span><span class="val">3.66 / 4.00</span></div>
+      <div><span class="coord">Status</span><span class="val">2024 &ndash; Present</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="tentang">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>About &amp; Education</h2>
+      <p class="lede">Before diving into code, I ran a small business — two experiences that both taught me attention to detail.</p>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-card">
+        <h3>Universitas Maritim Raja Ali Haji</h3>
+        <div class="school">Jl. Daeng Kamboja, Senggarang, Tanjungpinang City</div>
+        <div style="color:var(--paper-dim); font-size:0.95rem;">B.Sc. in Informatics Engineering</div>
+        <div class="gpa-row">
+          <span class="coord">2024 — Present</span>
+          <span class="gpa-val">3.66</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>My journey into technology didn't start in a programming class — it started with a <strong>family photocopy business</strong> I ran on my own from high school — tidying documents, managing schedules, and making sure every print matched what the customer asked for.</p>
+        <p>Now, as an Informatics student at Universitas Maritim Raja Ali Haji, I bring that same habit into code: <strong>attentive to detail, systematic in structuring logic, and focused on clean, polished results.</strong> My interests have grown toward system security, pathfinding algorithms, and interface design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pengalaman">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Experience</h2>
+      <p class="lede">From running a physical shop to managing digital workflows.</p>
+    </div>
+    <div class="exp-list reveal">
+      <div class="exp-item">
+        <div class="exp-period">2019 &ndash; 2021</div>
+        <div class="exp-role">
+          <h3>Owner &amp; Operator</h3>
+          <div class="place">Photocopy Kec. Lobam Mas Asri &middot; Independent Business</div>
+          <ul>
+            <li>Independently ran a printing, photocopy, scanning, and binding service.</li>
+            <li>Handled document editing — formatting and spell-checking — and tidied up customer documents.</li>
+            <li>Operated printing and scanning equipment, ensuring results matched customer requests.</li>
+            <li>Built operational schedules using Microsoft Excel.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">Jul 2026 &ndash; Present</div>
+        <div class="exp-role">
+          <h3>Photobooth Operator</h3>
+          <div class="place">Jora Things &middot; Tanjungpinang Events</div>
+          <ul>
+            <li>Managed customer photo files: transferring from camera to laptop and organizing per customer.</li>
+            <li>Uploaded photos to Google Drive and shared access via email or WhatsApp.</li>
+            <li>Arranged photos into Canva frame templates based on customer choice (6 frame variants).</li>
+            <li>Performed basic editing — image alignment and composition — before printing.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="organisasi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Organizational Experience</h2>
+      <p class="lede">Involvement beyond class and work.</p>
+    </div>
+    <div class="exp-list reveal">
+
+      <div class="exp-item">
+        <div class="exp-period">2026</div>
+        <div class="exp-role">
+          <img class="org-photo" src="INDEX.JPG" alt="Photo from Informatics Dies Natalis Expo">
+          <h3>Volunteer, Arts &amp; Culture Division</h3>
+          <div class="place">Informatics Dies Natalis Expo</div>
+          <ul>
+            <li>Responsible for running the arts &amp; culture competitions, including modern dance and solo vocal contests.</li>
+            <li>Compiled and processed scores from 2–3 judges to accurately determine 1st, 2nd, and 3rd place.</li>
+            <li>Ensured judges&#39; scoring sheets were complete before and during the competition.</li>
+            <li>Helped decorate the stage and designed the award symbols for the winners.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">2025</div>
+        <div class="exp-role">
+          <img class="org-photo" src="PKKMB2025.JPG" alt="Photo from PKKMB 2025">
+          <h3>Volunteer, Security Division</h3>
+          <div class="place">PKKMB 2025</div>
+          <ul>
+            <li>Monitored new students to ensure they didn&#39;t leave the event area without permission.</li>
+            <li>Ensured all participants wore the attributes and uniform required by the committee.</li>
+            <li>Kept new students&#39; vehicles secure throughout the event.</li>
+            <li>Coordinated care for unwell participants by directing them to the health post.</li>
+            <li>Kept an eye on participants to make sure they stayed focused and awake during sessions.</li>
+            <li>Checked participants&#39; compliance with item restrictions — no sharp objects or cigarettes for male participants, and no make-up or sharp objects for female participants.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">2025</div>
+        <div class="exp-role">
+          <img class="org-photo" src="PLJ2025.JPG" alt="Photo from PLJ 2025">
+          <h3>Volunteer, Logistics Division</h3>
+          <div class="place">Pengenalan Llingkungan Jurusan 2025</div>
+          <ul>
+            <li>Prepared and ensured availability of event equipment such as tables, chairs, water dispensers, MC microphones, and cleaning tools.</li>
+            <li>Kept new students&#39; belongings secure throughout the event.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="proyek">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Projects &amp; Contributions</h2>
+      <p class="lede">A few of my favorite routes keep circling back to one problem: how to find the shortest path, and how to keep a system secure.</p>
+    </div>
+
+    <div class="proj-list reveal">
+
+      <div class="proj-card">
+        <img class="proj-photo" src="ss1 (login).PNG" alt="Screenshot of the SecureAuth project">
+        <div class="proj-top">
+          <h3>SecureAuth — Web Authentication System with Custom Argon2id</h3>
+          <span class="proj-num">01 / Proyek Tim</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Implemented the Argon2id password-hashing algorithm from scratch, with no external libraries, per RFC 9106.</li>
+            <li>Built a real-time password strength meter and auto-suggestion feature validated on both client and server.</li>
+            <li>Applied unique per-account salts and constant-time comparison to prevent rainbow table and timing attacks.</li>
+            <li>Ran 16 security test scenarios, covering hash uniqueness through common password patterns.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">JSON</span>
+        </div>
+        <a href="https://github.com/ywdhla000/argon2-autentikasi-kelompok-8.git" class="proj-link" target="_blank" rel="noopener">View Project ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="KYRIAREZEKIWEB.PNG" alt="Screenshot of the Tanjungpinang Sea Cracker SME website project">
+        <div class="proj-top">
+          <h3>Website for Tanjungpinang Sea Cracker SME — Kyria Rezeki</h3>
+          <span class="proj-num">02 / Proyek Tim</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Built a single-page landing site covering business profile, product catalog, production process, gallery, and contact form.</li>
+            <li>Implemented scroll-reveal animations with the Intersection Observer API and smooth-scroll navigation with active-link highlighting.</li>
+            <li>Designed a visual identity — distinctive color palette and typography — reflecting local Tanjungpinang products.</li>
+            <li>Built a responsive layout with a mobile navigation menu, and deployed publicly via GitHub Pages.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        </div>
+        <a href="https://github.com/ywdhla000/Kyria-Rezeki---Kerupuk-Khas-Tanjungpinang.git" class="proj-link" target="_blank" rel="noopener">View Project ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="paa.PNG" alt="Screenshot of the 2D Spatial Map project">
+        <div class="proj-top">
+          <h3>2D Spatial Map — Interactive City Visualization with Shortest Path</h3>
+          <span class="proj-num">03 / Proyek Tim</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Built a procedural city map generator producing randomized street layouts, buildings, and landscapes.</li>
+            <li>Implemented Dijkstra&#39;s algorithm to dynamically find the shortest path between nodes on the road network graph.</li>
+            <li>Built vehicle animations that follow the computed route in real time.</li>
+            <li>Rendered every visual element — roads, buildings, parks, traffic lights — using dynamic SVG with a modular ES6 architecture.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript ES6</span><span class="tag">SVG</span>
+        </div>
+        <a href="https://github.com/ywdhla000/PROJEK-GRAFKOM_KELOMPOK_8_Pembuatan-Peta-Spasial-2D.git" class="proj-link" target="_blank" rel="noopener">View Project ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="silentplace.PNG" alt="Screenshot of the SilentSpace project">
+        <div class="proj-top">
+          <h3>SilentSpace — UI/UX for a Quiet-Places Finder App</h3>
+          <span class="proj-num">04 / Desain</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Designed the UI for a quiet-places finder app, including landing page, explore page, and location detail page.</li>
+            <li>Built an interactive filter feature by noise level (low/medium/high) and place category.</li>
+            <li>Mapped out user flows and inter-page prototyping using Figma Prototype.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Figma</span><span class="tag">UI Design</span><span class="tag">Prototyping</span>
+        </div>
+        <a href="https://www.figma.com/proto/vPDcCn6rIT08l6Gx7JKGoP/aplikasi-ppw?node-id=0-1&t=EmcYdMyunL4QJAEg-1" class="proj-link" target="_blank" rel="noopener">View Project ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="paa.PNG" alt="Screenshot of the Smart City Courier project">
+        <div class="proj-top">
+          <h3>Smart City Courier — Dijkstra Algorithm Simulation</h3>
+          <span class="proj-num">05 / Proyek Tim</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Implemented Dijkstra&#39;s algorithm on a procedurally generated city graph.</li>
+            <li>Built a real-time computation log panel visualizing every stage of the algorithm: initialization through route backtracking.</li>
+            <li>Developed courier vehicle animations following a bezier path from the optimal route, with speed controls.</li>
+            <li>Implemented map zoom, pan, and pixel-to-meter/kilometer distance conversion.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Python</span>
+        </div>
+        <a href="https://github.com/aklemitis/PROJEK-PAA_Implementasi-Algoritma-Djikstra-untuk-Penentuan-Rute-Terpendek.git" class="proj-link" target="_blank" rel="noopener">View Project ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <img class="proj-photo" src="analisis.PNG" alt="Screenshot of the Discount &amp; Category Impact on Sales Profit Analysis project">
+        <div class="proj-top">
+          <h3>Analysis of Discount &amp; Category Impact on Sales Profit</h3>
+          <span class="proj-num">06 / Dummy Project</span>
+        </div>
+        <div class="proj-desc">
+          <ul>
+            <li>Analyzed the Superstore sales dataset to identify relationships between discounts, product categories, and profitability.</li>
+            <li>Performed data cleaning, profit calculations, and customer segmentation analysis using Microsoft Excel.</li>
+            <li>Presented findings in an informative visual presentation.</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Microsoft Excel</span><span class="tag">Kaggle</span><span class="tag">Canva</span>
+        </div>
+        <a href="https://drive.google.com/file/d/1rIQbfTDpxFnENwKdcsm3m40GqR_d59JC/view?usp=sharing" class="proj-link" target="_blank" rel="noopener">View Project ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="keahlian">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Skills</h2>
+      <p class="lede">The toolkit I bring to every development journey.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-cell">
+        <span class="coord">Languages</span>
+        <div class="items">
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/python/3776AB'"></div><span>Python</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/html5/E34F26'"></div><span>HTML</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/css3/1572B6'"></div><span>CSS</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/javascript/F7DF1E'"></div><span>JavaScript</span></div>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <span class="coord">Libraries / Frameworks</span>
+        <div class="items">
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/pandas/150458'"></div><span>Pandas</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/django/092E20'"></div><span>Django</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="Flask" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/flask/000000'"></div><span>Flask</span></div>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <span class="coord">Tools / Platforms</span>
+        <div class="items">
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/visualstudiocode/007ACC'"></div><span>VS Code</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/github/181717'"></div><span>GitHub</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.simpleicons.org/googlecolab/F9AB00" alt="Google Colab" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg'"></div><span>Colab</span></div>
+          <div class="skill-badge">
+            <div class="icon-wrap">
+              <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="38" height="38" fill="var(--ink)"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v-2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <span>Notepad</span>
+          </div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/figma/F24E1E'"></div><span>Figma</span></div>
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.simpleicons.org/canva/00C4CC" alt="Canva" onerror="this.onerror=null;this.src='https://www.vectorlogo.zone/logos/canva/canva-icon.svg'"></div><span>Canva</span></div>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <span class="coord">Databases</span>
+        <div class="items">
+          <div class="skill-badge"><div class="icon-wrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/mysql/4479A1'"></div><span>MySQL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sertifikasi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Certifications</h2>
+      <p class="lede">Small markers along the learning journey.</p>
+    </div>
+    <div class="cert-grid reveal">
+      <!-- Item 1 -->
+      <div class="cert-item">
+        <div><span class="name">Developer Sites for the Web</span><span class="issuer">IBM SkillBuild</span></div>
+        <a href="https://drive.google.com/file/d/1RZX8Q-3KxV3TWUpXoKD2o-TbMINMFqw5/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+      <!-- Item 2 -->
+      <div class="cert-item">
+        <div><span class="name">Introduction to Artificial Intelligence</span><span class="issuer">IBM SkillBuild</span></div>
+        <a href="https://drive.google.com/file/d/1M1DwGDxT5cpKcKaOSD7vXc8NJQ3V7Q9E/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+      <!-- Item 3 -->
+      <div class="cert-item">
+        <div><span class="name">Data Analyst</span><span class="issuer">Special Skill</span></div>
+        <a href="https://drive.google.com/file/d/1GXxoiOdvUvH5Ig0UYGXI09I_KOXLGIVQ/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+      <!-- Item 4 -->
+      <div class="cert-item">
+        <div><span class="name">SQL (Intermediate)</span><span class="issuer">HackerRank</span></div>
+        <a href="https://drive.google.com/file/d/1bqNUOS_RveDcMwKmRMH9qPq9NbYDR-wX/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+      <!-- Item 5 -->
+      <div class="cert-item">
+        <div><span class="name">Cybersecurity Investigation — HexCoder4553</span><span class="issuer">KC7 Foundation</span></div>
+        <a href="https://drive.google.com/file/d/1UH78E1TdYnS35yS_1CM8h4gwEoTmFlQN/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+      <!-- Item 6 -->
+      <div class="cert-item">
+        <div><span class="name">TOEFL</span><span class="issuer">Daily Bahasa Inggris</span></div>
+        <a href="https://drive.google.com/file/d/1HDBEEM4KyVDvDaPZD77q0yMCFLhI29IC/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+      <!-- Item 7 -->
+      <div class="cert-item">
+        <div><span class="name">Data Entry Competency Test — Internship Program</span><span class="issuer">ChatStudi</span></div>
+        <a href="https://drive.google.com/file/d/1WtUT9KuLWpuNi_s7FrFp7o8ilR332lMG/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+      <!-- Item 8 -->
+      <div class="cert-item">
+        <div><span class="name">Introduction to Penetration Testing</span><span class="issuer">Security Blue Team</span></div>
+        <a href="https://drive.google.com/file/d/1NZrkp0Ijotc8Mezykoq3Zx4EXFceU79z/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+      <!-- Item 9 -->
+      <div class="cert-item">
+        <div><span class="name">Global Citizen Bootcamp</span><span class="issuer">Astrid Hofmann &amp; Craig Shim</span></div>
+        <a href="https://drive.google.com/file/d/1V-712Sw7J6HtvKSUkbtB8FaV1VykRnpZ/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+      <!-- Item 10 -->
+      <div class="cert-item">
+        <div><span class="name">Introduction to Cybersecurity</span><span class="issuer">Cisco Networking Academy</span></div>
+        <a href="https://drive.google.com/file/d/1vfQHSC8MzcPywP1NzE8KMYajImaLjZNw/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="kontak" class="reveal">
+  <div class="wrap">
+    <span class="coord">Destination</span>
+    <h2>Let&#39;s dock<br>at the next project.</h2>
+    <p>Open to internship opportunities, project collaborations, or just exchanging ideas on system security and web development.</p>
+    <div class="contact-links">
+      <a href="mailto:atsilahsadiyah@gmail.com">atsilahsadiyah@gmail.com</a>
+      <a href="tel:+6282283143755">+62 822-8314-3755</a>
+      <a href="https://www.linkedin.com/in/atsilah-halimatus-sa-diyah/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ywdhla000" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="final-mark">Tanjungpinang, Riau Islands</div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.12 });
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
