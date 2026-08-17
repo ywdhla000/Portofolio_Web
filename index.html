@@ -76,8 +76,7 @@
   /* ---------- Nav ---------- */
   nav.topnav{
     position:fixed; top:0; left:0; right:0; z-index:50;
-    backdrop-filter: blur(10px);
-    background:rgba(244,234,212,0.88);
+    background:rgb(244,234,212);
     border-bottom:2px dashed var(--route-dim);
   }
   nav.topnav .wrap{
@@ -98,7 +97,24 @@
     position:relative;
   }
   .navlinks a:hover{ color:var(--route); }
-  @media (max-width:760px){ .navlinks{ display:none; } }
+
+  .nav-toggle{
+    display:none; background:none; border:1.5px solid var(--ink); border-radius:2px;
+    width:38px; height:34px; padding:0; cursor:pointer;
+    flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  }
+  .nav-toggle span{ display:block; width:18px; height:2px; background:var(--ink); }
+
+  @media (max-width:760px){
+    .navlinks{
+      display:none; position:absolute; top:60px; left:0; right:0;
+      flex-direction:column; gap:0; background:var(--cream);
+      border-bottom:2px dashed var(--route-dim);
+    }
+    .navlinks.open{ display:flex; }
+    .navlinks a{ padding:14px 28px; border-top:1px dashed var(--line); }
+    .nav-toggle{ display:flex; }
+  }
 
   /* ---------- Route spine ---------- */
   .route-spine{
@@ -453,7 +469,7 @@
 <nav class="topnav">
   <div class="wrap">
     <div class="brand">Atsilah<span class="dot">.</span>H . S</div>
-    <ul class="navlinks">
+    <ul class="navlinks" id="navlinks">
       <li><a href="#tentang">About</a></li>
       <li><a href="#pengalaman">Experience</a></li>
       <li><a href="#organisasi">Organizations</a></li>
@@ -462,6 +478,9 @@
       <li><a href="#sertifikasi">Certifications</a></li>
       <li><a href="#kontak">Contact</a></li>
     </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
@@ -475,7 +494,7 @@
 
     <img class="profile-photo" src="Atsilah_profil.jpeg" alt="Profile photo of Atsilah Halimatus Sa'diyah">
 
-    <div class="hero-eyebrow">Tanjungpinang, Riau Islands</div>
+    <div class="hero-eyebrow">Tanjungpinang, Kepulauan Riau</div>
     <h1 class="hero-title">Atsilah Halimatus<br><em>Sa'diyah</em></h1>
     <p class="hero-sub">An Informatics student charting a course from small business to software engineering — designing, securing, and mapping systems, one waypoint at a time.</p>
     <div class="hero-cta">
@@ -490,17 +509,9 @@
 <section id="tentang">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2>About Education</h2>
+      <h2>About Me</h2>
       <p class="lede">Before diving into code, I ran a small business — two experiences that both taught me attention to detail.</p>
     </div>
-    <div class="about-grid reveal">
-      <div class="about-card">
-        <h3>Universitas Maritim Raja Ali Haji</h3>
-        <div class="school">Jl. Daeng Kamboja, Senggarang, Tanjungpinang City</div>
-        <div class="gpa-row">
-          <span class="coord">2024 — Present</span>
-        </div>
-      </div>
       <div class="about-text">
         <p>My journey into technology didn't start in a programming class — it started with a <strong>family photocopy business</strong> I ran on my own from high school — tidying documents, managing schedules, and making sure every print matched what the customer asked for.</p>
         <p>Now, as an Informatics student at Universitas Maritim Raja Ali Haji, I bring that same habit into code: <strong>attentive to detail, systematic in structuring logic, and focused on clean, polished results.</strong> My interests have grown toward system security, pathfinding algorithms, and interface design.</p>
@@ -591,7 +602,7 @@
         <div class="exp-role">
           <img class="org-photo" src="PLJ2025.JPG" alt="Photo from PLJ 2025">
           <h3>Volunteer, Logistics Division</h3>
-          <div class="place">Pengenalan Lingkungan Jurusan 2025</div>
+          <div class="place">Pengenalan Llingkungan Jurusan 2025</div>
           <ul>
             <li>Prepared and ensured availability of event equipment such as tables, chairs, water dispensers, MC microphones, and cleaning tools.</li>
             <li>Kept new students&#39; belongings secure throughout the event.</li>
@@ -616,7 +627,7 @@
         <img class="proj-photo" src="ss1 (login).PNG" alt="Screenshot of the SecureAuth project">
         <div class="proj-top">
           <h3>SecureAuth — Web Authentication System with Custom Argon2id</h3>
-          <span class="proj-num">Proyek Tim</span>
+          <span class="proj-num">Team Project</span>
         </div>
         <div class="proj-desc">
           <ul>
@@ -636,7 +647,7 @@
         <img class="proj-photo" src="KYRIAREZEKIWEB.PNG" alt="Screenshot of the Tanjungpinang Sea Cracker SME website project">
         <div class="proj-top">
           <h3>Website for Tanjungpinang Sea Cracker SME — Kyria Rezeki</h3>
-          <span class="proj-num">Proyek Tim</span>
+          <span class="proj-num">Team Project</span>
         </div>
         <div class="proj-desc">
           <ul>
@@ -656,7 +667,7 @@
         <img class="proj-photo" src="paa.PNG" alt="Screenshot of the 2D Spatial Map project">
         <div class="proj-top">
           <h3>2D Spatial Map — Interactive City Visualization with Shortest Path</h3>
-          <span class="proj-num">Proyek Tim</span>
+          <span class="proj-num">Team Project</span>
         </div>
         <div class="proj-desc">
           <ul>
@@ -667,7 +678,7 @@
           </ul>
         </div>
         <div class="tag-row">
-          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript ES6</span><span class="tag">SVG</span>
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Python</span><span class="tag">SVG</span>
         </div>
         <a href="https://github.com/ywdhla000/PROJEK-GRAFKOM_KELOMPOK_8_Pembuatan-Peta-Spasial-2D.git" class="proj-link" target="_blank" rel="noopener">View Project ↗</a>
       </div>
@@ -676,7 +687,7 @@
         <img class="proj-photo" src="silentplace.PNG" alt="Screenshot of the SilentSpace project">
         <div class="proj-top">
           <h3>SilentSpace — UI/UX for a Quiet-Places Finder App</h3>
-          <span class="proj-num">Desain</span>
+          <span class="proj-num">Design</span>
         </div>
         <div class="proj-desc">
           <ul>
@@ -695,7 +706,7 @@
         <img class="proj-photo" src="paa.PNG" alt="Screenshot of the Smart City Courier project">
         <div class="proj-top">
           <h3>Smart City Courier — Dijkstra Algorithm Simulation</h3>
-          <span class="proj-num">Proyek Tim</span>
+          <span class="proj-num">Team Project</span>
         </div>
         <div class="proj-desc">
           <ul>
@@ -706,7 +717,7 @@
           </ul>
         </div>
         <div class="tag-row">
-          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Python</span>
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">SVG</span><span class="tag">Python</span>
         </div>
         <a href="https://github.com/aklemitis/PROJEK-PAA_Implementasi-Algoritma-Djikstra-untuk-Penentuan-Rute-Terpendek.git" class="proj-link" target="_blank" rel="noopener">View Project ↗</a>
       </div>
@@ -715,7 +726,7 @@
         <img class="proj-photo" src="analisis.PNG" alt="Screenshot of the Discount &amp; Category Impact on Sales Profit Analysis project">
         <div class="proj-top">
           <h3>Analysis of Discount &amp; Category Impact on Sales Profit</h3>
-          <span class="proj-num">Dummy Project</span>
+          <span class="proj-num">Practice Project</span>
         </div>
         <div class="proj-desc">
           <ul>
@@ -854,11 +865,10 @@
     <p>Open to internship opportunities, project collaborations, or just exchanging ideas on system security and web development.</p>
     <div class="contact-links">
       <a href="mailto:atsilahsadiyah@gmail.com">atsilahsadiyah@gmail.com</a>
-      <a href="tel:+6282283143755">+62 822-8314-3755</a>
       <a href="https://www.linkedin.com/in/atsilah-halimatus-sa-diyah/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/ywdhla000" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div class="final-mark">Tanjungpinang, Riau Islands</div>
+    <div class="final-mark">Tanjungpinang, Kepulauan Riau</div>
   </div>
 </footer>
 
@@ -870,6 +880,19 @@
     });
   }, { threshold:0.12 });
   revealEls.forEach(el=>io.observe(el));
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navlinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
 </script>
 
 </body>
