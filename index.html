@@ -238,10 +238,6 @@
   }
 
   /* ---------- About ---------- */
-  .about-grid{
-    display:grid; grid-template-columns: 1.1fr 1.5fr; gap:48px; align-items:start;
-  }
-  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
   .about-card{
     background:var(--cream); border:1.5px solid var(--ink); border-radius:2px; padding:28px;
     position:relative; box-shadow:6px 6px 0 var(--route-dim); transform:rotate(-1deg);
@@ -261,12 +257,11 @@
   .about-text p:last-child{ margin-bottom:0; }
   .about-text strong{ color:var(--ink); font-weight:600; }
 
-  /* ---------- About section: centered ---------- */
+  /* ---------- About section: centered, wide ---------- */
   #tentang .section-head{ text-align:center; }
   #tentang .section-head p.lede{ margin-left:auto; margin-right:auto; }
-  #tentang .about-grid{ display:flex; flex-direction:column; align-items:center; gap:32px; text-align:center; }
-  #tentang .about-card{ text-align:left; width:100%; max-width:420px; }
-  #tentang .about-text{ text-align:center; max-width:560px; }
+  #tentang .about-text{ text-align:center; max-width:900px; margin:0 auto; }
+  #tentang .about-text p{ margin-left:auto; margin-right:auto; }
 
   /* ---------- Experience ---------- */
   .exp-list{ display:flex; flex-direction:column; gap:0; }
@@ -379,11 +374,11 @@
     border-radius: 2px;
     background: var(--cream); 
     box-shadow: 4px 4px 0 var(--route-dim);
-    height: 100%; /* Memastikan tinggi mengikuti grid */
-    min-height: 120px; /* Berikan tinggi minimal agar seragam */
-    width: 100%; /* Memastikan lebar tidak melebihi kolom grid */
-    word-wrap: break-word; /* Mencegah teks panjang merusak kotak */
-    overflow: hidden; /* Mencegah konten meluap keluar */
+    height: 100%;
+    min-height: 120px;
+    width: 100%;
+    word-wrap: break-word;
+    overflow: hidden;
   }
 
   .cert-header {
@@ -407,7 +402,7 @@
     color: var(--route); 
     text-decoration: none;
     border-bottom: 1px solid var(--route-dim); 
-    align-self: flex-start; /* Link selalu rata kiri */
+    align-self: flex-start;
     margin-top: auto;
   }
   .cert-link:hover { color: var(--ink); border-color: var(--ink); }
@@ -512,10 +507,9 @@
       <h2>About Me</h2>
       <p class="lede">Before diving into code, I ran a small business — two experiences that both taught me attention to detail.</p>
     </div>
-      <div class="about-text">
-        <p>My journey into technology didn't start in a programming class — it started with a <strong>family photocopy business</strong> I ran on my own from high school — tidying documents, managing schedules, and making sure every print matched what the customer asked for.</p>
-        <p>Now, as an Informatics student at Universitas Maritim Raja Ali Haji, I bring that same habit into code: <strong>attentive to detail, systematic in structuring logic, and focused on clean, polished results.</strong> My interests have grown toward system security, pathfinding algorithms, and interface design.</p>
-      </div>
+    <div class="about-text reveal">
+      <p>My journey into technology didn't start in a programming class — it started with a <strong>family photocopy business</strong> I ran on my own from high school — tidying documents, managing schedules, and making sure every print matched what the customer asked for.</p>
+      <p>Now, as an Informatics student at Universitas Maritim Raja Ali Haji, I bring that same habit into code: <strong>attentive to detail, systematic in structuring logic, and focused on clean, polished results.</strong> My interests have grown toward system security, pathfinding algorithms, and interface design.</p>
     </div>
   </div>
 </section>
@@ -585,7 +579,7 @@
         <div class="exp-role">
           <img class="org-photo" src="PKKMB2025.JPG" alt="Photo from PKKMB 2025">
           <h3>Volunteer, Security Division</h3>
-          <div class="place">PKKMB 2025</div>
+          <div class="place">Faculty of Engineering New Student Orientation 2025</div>
           <ul>
             <li>Monitored new students to ensure they didn&#39;t leave the event area without permission.</li>
             <li>Ensured all participants wore the attributes and uniform required by the committee.</li>
@@ -602,7 +596,7 @@
         <div class="exp-role">
           <img class="org-photo" src="PLJ2025.JPG" alt="Photo from PLJ 2025">
           <h3>Volunteer, Logistics Division</h3>
-          <div class="place">Pengenalan Llingkungan Jurusan 2025</div>
+          <div class="place">New Student Orientation for the Informatics Engineering Major 2025</div>
           <ul>
             <li>Prepared and ensured availability of event equipment such as tables, chairs, water dispensers, MC microphones, and cleaning tools.</li>
             <li>Kept new students&#39; belongings secure throughout the event.</li>
@@ -802,52 +796,42 @@
       <p class="lede">Small markers along the learning journey.</p>
     </div>
     <div class="cert-grid reveal">
-      <!-- Item 1 -->
       <div class="cert-item">
         <div><span class="name">Developer Sites for the Web</span><span class="issuer">IBM SkillBuild</span></div>
         <a href="https://drive.google.com/file/d/1RZX8Q-3KxV3TWUpXoKD2o-TbMINMFqw5/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
       </div>
-      <!-- Item 2 -->
       <div class="cert-item">
         <div><span class="name">Introduction to Artificial Intelligence</span><span class="issuer">IBM SkillBuild</span></div>
         <a href="https://drive.google.com/file/d/1M1DwGDxT5cpKcKaOSD7vXc8NJQ3V7Q9E/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
       </div>
-      <!-- Item 3 -->
       <div class="cert-item">
         <div><span class="name">Data Analyst</span><span class="issuer">Special Skill</span></div>
         <a href="https://drive.google.com/file/d/1GXxoiOdvUvH5Ig0UYGXI09I_KOXLGIVQ/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
       </div>
-      <!-- Item 4 -->
       <div class="cert-item">
         <div><span class="name">SQL (Intermediate)</span><span class="issuer">HackerRank</span></div>
         <a href="https://drive.google.com/file/d/1bqNUOS_RveDcMwKmRMH9qPq9NbYDR-wX/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
       </div>
-      <!-- Item 5 -->
       <div class="cert-item">
         <div><span class="name">Cybersecurity Investigation — HexCoder4553</span><span class="issuer">KC7 Foundation</span></div>
         <a href="https://drive.google.com/file/d/1UH78E1TdYnS35yS_1CM8h4gwEoTmFlQN/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
       </div>
-      <!-- Item 6 -->
       <div class="cert-item">
         <div><span class="name">TOEFL</span><span class="issuer">Daily Bahasa Inggris</span></div>
         <a href="https://drive.google.com/file/d/1HDBEEM4KyVDvDaPZD77q0yMCFLhI29IC/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
       </div>
-      <!-- Item 7 -->
       <div class="cert-item">
         <div><span class="name">Data Entry Competency Test — Internship Program</span><span class="issuer">ChatStudi</span></div>
         <a href="https://drive.google.com/file/d/1WtUT9KuLWpuNi_s7FrFp7o8ilR332lMG/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
       </div>
-      <!-- Item 8 -->
       <div class="cert-item">
         <div><span class="name">Introduction to Penetration Testing</span><span class="issuer">Security Blue Team</span></div>
         <a href="https://drive.google.com/file/d/1NZrkp0Ijotc8Mezykoq3Zx4EXFceU79z/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
       </div>
-      <!-- Item 9 -->
       <div class="cert-item">
         <div><span class="name">Global Citizen Bootcamp</span><span class="issuer">Astrid Hofmann &amp; Craig Shim</span></div>
         <a href="https://drive.google.com/file/d/1V-712Sw7J6HtvKSUkbtB8FaV1VykRnpZ/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
       </div>
-      <!-- Item 10 -->
       <div class="cert-item">
         <div><span class="name">Introduction to Cybersecurity</span><span class="issuer">Cisco Networking Academy</span></div>
         <a href="https://drive.google.com/file/d/1vfQHSC8MzcPywP1NzE8KMYajImaLjZNw/view?usp=sharing" class="cert-link" target="_blank" rel="noopener">View Certificate ↗</a>
